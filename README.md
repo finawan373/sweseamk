@@ -1,0 +1,2 @@
+# sweseamk
+Class assignments 
