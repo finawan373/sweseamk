@@ -37,8 +37,8 @@ tions of working software to a customer in
 short, iterative cycles. Agile practices exist 
 across KAs. Furthermore, emerging plat
 forms and technologies, including artificial 
-1 
- https://www.computer.org/sevocab.
+1" 
+ https://www.computer.org/sevocab."
 intelligence (AI), machine learning (ML) and 
 the internet of things (IoT), have been incor
 porated into the foundation KAs.
