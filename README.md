@@ -32,4 +32,4 @@ GM: A person who is managing the session.
 # Requirements
 We need to have a email account then git needed to be install on our PCs and Laptops.
 So we can make it easy to interact between code editor to web interface.
-
+Then we need to check from our code terminal is it working or not so before commit we need to put any text in a message box then commit and sync changes.
