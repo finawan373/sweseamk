@@ -75,3 +75,31 @@ pline concerned with systematic production
 and maintenance of software products that are 
 developed and modified on time and within 
 cost estimates” [3]. Although these definitions 
+2. What Are the Objectives of the  
+SWEBOK Guide?
+The Guide should not be confused with the 
+body of knowledge itself, which exists in the 
+published literature. The Guide’s purpose is 
+to describe the generally accepted portion of 
+the body of knowledge, organize that portion, 
+and provide topical access to it. 
+The SWEBOK Guide was established with 
+the following five objectives:
+1. To promote a consistent view of software 
+engineering worldwide
+2. To specify the scope and clarify the place 
+of software engineering with respect to 
+other disciplines, such as computer sci
+ence, project management, computer 
+engineering and mathematics
+3. To characterize the contents of the soft
+ware engineering discipline
+4. To provide topical access to the Software 
+Engineering Body of Knowledge
+5. To provide a foundation for curriculum 
+development and for individual certifica
+tion and licensing materials
+The first objective, to promote a consis
+tent worldwide view of software engineering, 
+was supported by a development process 
+that engaged 130+ reviewers from various 
