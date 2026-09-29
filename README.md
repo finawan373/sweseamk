@@ -83,4 +83,4 @@ SWEBOK V4.0 is structured into 18 distinct Knowledge Areas:
 - (Not started) As a player, I want to be able to throw a dice, because the result of the throw determines if I succeed or not in whatever I am trying to do.
 
 - (Not started) As a player, I want to be able to give my character a name, because I want to immersed into the game.
-- This is the change to check that is it working or not?
+- This is the change to check that is working or not?
