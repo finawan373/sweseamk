@@ -34,10 +34,6 @@ We need to have a email account then git needed to be install on our PCs and Lap
 So we can make it easy to interact between code editor to web interface.
 Then we need to check from our code terminal is it working or not so before commit we need to put any text in a message box then commit and sync changes.
 
-
-
-
-
 # Requirements
 Requirements are written here as user stories and they are in priority order and they are in Sprint backlogs and in Prpduct backlog.
 ## Product backlog
@@ -71,16 +67,11 @@ SWEBOK V4.0 is structured into 18 distinct Knowledge Areas:
 18. Engineering Foundations
 ### Not ordered or require elaboration
 - As a player, I want to be able to set my number, so I can compare it with the result of my dice throw.
-
 -As a player, I want to to be able to choose a style and role for my character, so I can remember them.
-
 - As a player, I want the software to save my information (number, name, style and role), so I can use them in multiple playing sessions.
-
 - As a GM, I want to be able to throw a dice, so I can create a random adventure.
 ## Sprint 1 backlog
 - (Not started) As a GM, I want to be able to use the software in a modern web browser, because they are easy to use and easily available.
-
 - (Not started) As a player, I want to be able to throw a dice, because the result of the throw determines if I succeed or not in whatever I am trying to do.
-
 - (Not started) As a player, I want to be able to give my character a name, because I want to immersed into the game.
 - This is the change to check that is working or not?
