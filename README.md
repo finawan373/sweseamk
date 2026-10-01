@@ -28,12 +28,15 @@ KA, and a list of references cited in the Guide.
 All KAs have been updated to reflect 
 # Dictionary
 GM: A person who is managing the session.
+This is the assignment in which teacher is writing and we are following.
+Gives a random number between 1 to 10.
 # Requirements
 We need to have a email account then git needed to be install on our PCs and Laptops.
 So we can make it easy to interact between code editor to web interface.
 Then we need to check from our code terminal is it working or not so before commit we need to put any text in a message box then commit and sync changes.
 # Requirements
 Requirements are written here as user stories and they are in priority order and they are in Sprint backlogs and in Prpduct backlog.
+Sprint backlog in which their are many ways to complete our backlog.
 ## Product backlog
 As a player, I want to be able to throw a dice, because the result of the throw determines if I succeed or not in whatever I am trying to do.
 As a player, I want to be able to set my number, so I can compare it with the result of my dice throw.
