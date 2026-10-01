@@ -3,8 +3,7 @@
 ### k25026@seamk.fi
 # Backround
 This is the third assignment in which we try to learn how to make github files:
-> "You are the person who is doing this assignment as per the instructions."
->"The first thing you should do when you install Git is to set your user name and email address. This is important because every Git commit uses this information, and it’s immutably baked into the commits you start creating:
+> "You are the person who is doing this assignment as per the instructions.The first thing you should do when you install Git is to set your user name and email address. This is important because every Git commit uses this information, and it’s immutably baked into the commits you start creating:
 >$ git config --global user.name "John Doe"
 >$ git config --global user.email johndoe@example.com"
 
