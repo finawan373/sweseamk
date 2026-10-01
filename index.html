@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Lasers and Feelings Tool</title>
 </head>
 <body>
-    <button type="button">Throw</button>
-    <p>Result:    </p>
+    <button onClick="throwDice();" type="button">Throw</button>
+    <p>Result: </p>
+    <p id="result"></p>
+
+    <script>
+        function throwDice() {
+            let result = Math.floor((Math.random() * 6) + 1);
+            document.getElementById("result").innerText = result;
+        }
+    </script>
 </body>
 </html>
