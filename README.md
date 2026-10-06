@@ -1,6 +1,6 @@
 # sweseamk
 ### Software Engineering Course Project
-### k25026@seamk.fi
+### SEAMK Automation engineering
 # Backround
 This is the third assignment in which we try to learn how to make github files:
 > "You are the person who is doing this assignment as per the instructions.The first thing you should do when you install Git is to set your user name and email address. This is important because every Git commit uses this information, and it’s immutably baked into the commits you start creating:
