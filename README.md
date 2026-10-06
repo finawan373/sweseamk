@@ -76,3 +76,9 @@ SWEBOK V4.0 is structured into 18 distinct Knowledge Areas:
 - (Not started) As a player, I want to be able to throw a dice, because the result of the throw determines if I succeed or not in whatever I am trying to do.
 - (Not started) As a player, I want to be able to give my character a name, because I want to immersed into the game.
 - This is the change to check that is working or not?
+
+# Data
+- Result: Result from the latest dice throw. The value is 1,2,3,4,5 or 6.
+- Character name: Cool space name such as Jim Powers.
+- Character style: One of Alien, Android, Something. Heroic, Hot-Shot, Interpid or savy.
+- Character role: One of Doctor, Envoy, Engineer, explorer, Pilot, Scientist, or soldier.
