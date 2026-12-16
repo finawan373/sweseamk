@@ -1,6 +1,5 @@
 # sweseamk
-### Software Engineering Course Project
-### SEAMK Automation Engineering
+### Software Engineering Course assignments from 1 to 6.
 
 # Background
 This is the course assignment focused on learning how to use Git, GitHub, and Agile/Scrum project management.
@@ -73,7 +72,7 @@ To interact between our local code editor and the GitHub web interface:
 *   **Character Role:** One of: Doctor, Envoy, Engineer, Explorer, Pilot, Scientist, or Soldier.
 ---
 
-# Software Requirements (SWEBOK V4, Chapter 01)
+# Software Requirements
 
 ## 4. Requirements Specification
 
@@ -128,7 +127,7 @@ Following the 3Cs (*Card, Conversation, Confirmation*), each Sprint 1 story pair
 
 ---
 
-# Software Architecture (SWEBOK V4, Chapter 02)
+# Software Architecture
 * **Fundamentals:** Single-page client-side web application with no backend server or build pipeline, keeping deployment compatible with GitHub Pages.
 * **Description:** Three logical layers inside `index.html`:
   * **Presentation (HTML/CSS):** Character name input, dice throw button, and live status panel.
@@ -153,6 +152,6 @@ Following the 3Cs (*Card, Conversation, Confirmation*), each Sprint 1 story pair
 
 ---
 
-# Software Design & Construction (SWEBOK V4, Chapters 03 & 04)
+# Software Design & Construction
 * **Design (Ch. 03):** Separated pure dice generation (`rollDice(sides)`), state persistence (`saveCharacter()` / `loadCharacter()`), and DOM rendering (`renderSummary()`) inside `index.html`.
 * **Construction (Ch. 04):** Built with vanilla HTML, CSS, and JavaScript using semantic form elements, bounded numeric input (`min="1" max="6"`), guarded JSON parsing around `localStorage`, and direct deployment via GitHub Pages.
