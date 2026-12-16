@@ -136,3 +136,23 @@ Following the 3Cs (*Card, Conversation, Confirmation*), each Sprint 1 story pair
   * **State (In-memory DOM):** Holds `Character Name` and latest integer `Result` (`1–6`) during the session.
 * **Process:** Designed incrementally for the Sprint 1 MVP (`#1`–`#3`), leaving target number comparison (`#4`), style/role selectors (`#5`), GM dice (`#6`), and `localStorage` persistence (`#7`) extensible for later sprints.
 
+## 🏃‍♂️ Sprint 2 Backlog (Publishable Release)
+*Remaining Product Backlog user stories selected for Sprint 2 (deadline Mon, 19th Oct at 10am).*
+
+* **(Not started)** As a player, I want to be able to set my target number, so I can compare it with the result of my dice throw.
+* **(Not started)** As a player, I want to be able to choose a style and role for my character, so I can remember them.
+* **(Not started)** As a GM, I want to be able to throw a dice, so I can create a random adventure.
+* **(Not started)** As a player, I want the software to save my information (number, name, style and role), so I can use them in multiple playing sessions.
+## 🏃‍♂️ Sprint 2 Backlog (Publishable Release)
+*Remaining Product Backlog user stories selected for Sprint 2 (deadline Mon, 19th Oct at 10am).*
+
+* **(Done)** As a player, I want to be able to set my target number, so I can compare it with the result of my dice throw.
+* **(Done)** As a player, I want to be able to choose a style and role for my character, so I can remember them.
+* **(Done)** As a GM, I want to be able to throw a dice, so I can create a random adventure.
+* **(Done)** As a player, I want the software to save my information (number, name, style and role), so I can use them in multiple playing sessions.
+
+---
+
+# Software Design & Construction (SWEBOK V4, Chapters 03 & 04)
+* **Design (Ch. 03):** Separated pure dice generation (`rollDice(sides)`), state persistence (`saveCharacter()` / `loadCharacter()`), and DOM rendering (`renderSummary()`) inside `index.html`.
+* **Construction (Ch. 04):** Built with vanilla HTML, CSS, and JavaScript using semantic form elements, bounded numeric input (`min="1" max="6"`), guarded JSON parsing around `localStorage`, and direct deployment via GitHub Pages.
