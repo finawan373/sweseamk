@@ -3,45 +3,156 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>sweseamk — Dice & Character MVP</title>
+  <title>sweseamk — Dice & Character Sheet</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 460px; margin: 2rem auto; padding: 0 1rem; }
-    label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
-    input, button { font-size: 1rem; padding: 0.5rem 0.75rem; }
-    input { width: 100%; box-sizing: border-box; margin-bottom: 1rem; }
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+    input, select, button { font-size: 1rem; padding: 0.5rem 0.75rem; }
+    input, select { width: 100%; box-sizing: border-box; }
+    .row { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
     .panel { border: 1px solid #d0d7de; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
-    .result { font-size: 2rem; font-weight: 700; margin: 0.25rem 0 0; }
+    .result { font-size: 1.75rem; font-weight: 700; margin: 0.25rem 0; }
   </style>
 </head>
 <body>
-  <h1>sweseamk — Sprint 1 MVP</h1>
+  <h1>sweseamk — Sprint 2 Release</h1>
 
   <label for="character-name">Character Name</label>
   <input id="character-name" type="text" placeholder="e.g., Jim Powers" />
 
-  <button id="throw-btn" type="button">Throw Dice (1–6)</button>
+  <label for="target-number">Target Number (1–6)</label>
+  <input id="target-number" type="number" min="1" max="6" value="4" />
+
+  <label for="character-style">Character Style</label>
+  <select id="character-style">
+    <option value="Alien">Alien</option>
+    <option value="Android">Android</option>
+    <option value="Heroic">Heroic</option>
+    <option value="Hot-Shot">Hot-Shot</option>
+    <option value="Intrepid">Intrepid</option>
+    <option value="Savvy">Savvy</option>
+  </select>
+
+  <label for="character-role">Character Role</label>
+  <select id="character-role">
+    <option value="Doctor">Doctor</option>
+    <option value="Envoy">Envoy</option>
+    <option value="Engineer">Engineer</option>
+    <option value="Explorer">Explorer</option>
+    <option value="Pilot">Pilot</option>
+    <option value="Scientist">Scientist</option>
+    <option value="Soldier">Soldier</option>
+  </select>
+
+  <div class="row">
+    <button id="throw-btn" type="button">Player Throw Dice (1–6)</button>
+  </div>
 
   <div class="panel" aria-live="polite">
     <div>Active Character: <strong id="active-character">Unnamed Player</strong></div>
+    <div>Profile: <span id="active-profile">Alien — Doctor</span> | Target: <strong id="active-target">4</strong></div>
     <div>Latest Result:</div>
     <p class="result" id="dice-result">—</p>
+    <div id="comparison-text">Throw the dice to compare with your target number.</div>
+  </div>
+
+  <div class="panel" aria-live="polite">
+    <label for="gm-sides">GM Dice Setup</label>
+    <select id="gm-sides">
+      <option value="6">1–6</option>
+      <option value="10">1–10</option>
+    </select>
+    <div class="row">
+      <button id="gm-throw-btn" type="button">GM Throw Dice</button>
+    </div>
+    <div>GM Result: <strong id="gm-result">—</strong></div>
   </div>
 
   <script>
-    const nameInput = document.getElementById("character-name");
-    const activeCharacter = document.getElementById("active-character");
-    const throwBtn = document.getElementById("throw-btn");
-    const diceResult = document.getElementById("dice-result");
+    const STORAGE_KEY = "sweseamk_character_v1";
 
-    nameInput.addEventListener("input", () => {
-      const cleaned = nameInput.value.trim();
-      activeCharacter.textContent = cleaned || "Unnamed Player";
+    const nameInput = document.getElementById("character-name");
+    const targetInput = document.getElementById("target-number");
+    const styleSelect = document.getElementById("character-style");
+    const roleSelect = document.getElementById("character-role");
+    const throwBtn = document.getElementById("throw-btn");
+    const gmSides = document.getElementById("gm-sides");
+    const gmThrowBtn = document.getElementById("gm-throw-btn");
+
+    const activeCharacter = document.getElementById("active-character");
+    const activeProfile = document.getElementById("active-profile");
+    const activeTarget = document.getElementById("active-target");
+    const diceResult = document.getElementById("dice-result");
+    const comparisonText = document.getElementById("comparison-text");
+    const gmResult = document.getElementById("gm-result");
+
+    let latestResult = null;
+
+    function rollDice(sides) {
+      return Math.floor(Math.random() * sides) + 1;
+    }
+
+    function saveCharacter() {
+      const data = {
+        name: nameInput.value.trim(),
+        target: Number(targetInput.value) || 4,
+        style: styleSelect.value,
+        role: roleSelect.value
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderSummary() {
+      const name = nameInput.value.trim();
+      const target = Number(targetInput.value) || 4;
+      activeCharacter.textContent = name || "Unnamed Player";
+      activeProfile.textContent = `${styleSelect.value} — ${roleSelect.value}`;
+      activeTarget.textContent = String(target);
+
+      if (latestResult !== null) {
+        const outcome = latestResult >= target ? "Success (meets or beats target)" : "Below target";
+        comparisonText.textContent = `Result ${latestResult} vs Target ${target}: ${outcome}`;
+      }
+    }
+
+    function loadCharacter() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const saved = JSON.parse(raw);
+        if (typeof saved.name === "string") nameInput.value = saved.name;
+        if (saved.target >= 1 && saved.target <= 6) targetInput.value = String(saved.target);
+        if (saved.style) styleSelect.value = saved.style;
+        if (saved.role) roleSelect.value = saved.role;
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    [nameInput, targetInput, styleSelect, roleSelect].forEach((el) => {
+      el.addEventListener("input", () => {
+        saveCharacter();
+        renderSummary();
+      });
+      el.addEventListener("change", () => {
+        saveCharacter();
+        renderSummary();
+      });
     });
 
     throwBtn.addEventListener("click", () => {
-      const result = Math.floor(Math.random() * 6) + 1;
-      diceResult.textContent = String(result);
+      latestResult = rollDice(6);
+      diceResult.textContent = String(latestResult);
+      renderSummary();
     });
+
+    gmThrowBtn.addEventListener("click", () => {
+      const sides = Number(gmSides.value) === 10 ? 10 : 6;
+      gmResult.textContent = `${rollDice(sides)} (1–${sides})`;
+    });
+
+    loadCharacter();
+    renderSummary();
   </script>
 </body>
 </html>
