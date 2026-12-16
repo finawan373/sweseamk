@@ -119,4 +119,20 @@ Following the 3Cs (*Card, Conversation, Confirmation*), each Sprint 1 story pair
 * **Prioritization & Status Tracking:** Backlog items stay ordered `High` -> `Medium` -> `Low`, and Sprint 1 statuses move from `(Not started)` -> `(In progress)` -> `(Done)` as commits land.
 * **Baseline Versioning:** Each completed sprint is tagged or committed cleanly so prior requirement states stay auditable in Git history.
 
+## 🏃‍♂️ Sprint 1 Backlog (MVP Selection)
+*Target features to create a Minimum Viable Product during this development sprint (~135 min).*
+
+* **(Done)** As a GM, I want to be able to use the software in a modern web browser, because they are easy to use and easily available.
+* **(Done)** As a player, I want to be able to give my character a name, because I want to be immersed into the game.
+* **(Done)** As a player, I want to be able to throw a dice, because the result of the throw determines if I succeed or not in whatever I am trying to do.
+
+---
+
+# Software Architecture (SWEBOK V4, Chapter 02)
+* **Fundamentals:** Single-page client-side web application with no backend server or build pipeline, keeping deployment compatible with GitHub Pages.
+* **Description:** Three logical layers inside `index.html`:
+  * **Presentation (HTML/CSS):** Character name input, dice throw button, and live status panel.
+  * **Interaction/Logic (JavaScript):** Input listener updating the active character name and click handler computing `Math.floor(Math.random() * 6) + 1`.
+  * **State (In-memory DOM):** Holds `Character Name` and latest integer `Result` (`1–6`) during the session.
+* **Process:** Designed incrementally for the Sprint 1 MVP (`#1`–`#3`), leaving target number comparison (`#4`), style/role selectors (`#5`), GM dice (`#6`), and `localStorage` persistence (`#7`) extensible for later sprints.
 
